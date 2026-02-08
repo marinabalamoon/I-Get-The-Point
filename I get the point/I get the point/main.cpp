@@ -38,31 +38,65 @@ public:
         return point(midX, midY);
     }
 
+    point& operator++(){
+        x++;
+        return *this;
+    }
+
+    point operator++(int){
+        point temp = *this;
+        y++;
+        return temp;
+    }
+
+    point& operator--(){
+        x--;
+        return *this;
+    }
+
+    point operator--(int){
+        point temp = *this;
+        y--;
+        return temp;
+    }
+
+    double& operator[](int index){
+        if(index == 0) return x;
+        return y;
+    }
+
     void pretty_print() const{
         cout << "(" << x << "," << y << ")";
     }
 };
 
 int main() {
-    double x1;
-    double x2;
-    double y1;
-    double y2;
-    
-    cout << "Enter x and y for point 1: " << endl;
+    double x1, y1, x2, y2;
+
+    cout << "Enter x and y for point 1: ";
     cin >> x1 >> y1;
-    
-    cout << "Enter x and y for point 2: " << endl;
+
+    cout << "Enter x and y for point 2: ";
     cin >> x2 >> y2;
-    
+
     point p1(x1, y1);
     point p2(x2, y2);
-    
+
     cout << p1 - p2 << endl;
     cout << (p1 == p2) << endl;
     cout << (p1 != p2) << endl;
-    
+
     point mid = p1 / p2;
     mid.pretty_print();
     cout << endl;
+
+    ++p1;
+    p1.pretty_print();
+    cout << endl;
+
+    p2++;
+    p2.pretty_print();
+    cout << endl;
+
+    cout << p1[0] << " " << p1[1] << endl;
 }
